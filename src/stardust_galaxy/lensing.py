@@ -90,9 +90,9 @@ class GravitationalLens:
         x = dx * ca + dy * sa
         y = (-dx * sa + dy * ca) / max(0.45, self.axis_ratio)
         r = math.sqrt(x * x + y * y) / self.glow_radius
-        if r > 6.5:
+        if r > 9.0:
             return (0.0, 0.0, 0.0)
-        val = self.glow_intensity * math.exp(-1.75 * (r ** 0.78))
+        val = self.glow_intensity * math.exp(-2.15 * (r ** 0.92)) * math.exp(-0.18 * r * r)
         gr, gg, gb = self.glow_color
         return (val * gr, val * gg, val * gb)
 
